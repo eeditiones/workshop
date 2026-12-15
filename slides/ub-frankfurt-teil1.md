@@ -396,7 +396,7 @@ __Dieselben ODDs funktionieren in beiden.__
 + Änderungen sofort sichtbar
 + Ausgabeformat umschaltbar
 
-__Adresse:__ `TODO: URL eintragen`
+__Adresse:__ `https://eeditiones.github.io/opm-studio/`
 
 <!--
 Alles, was ihr hier lernt, gilt eins zu eins für TEI Publisher. OPM Studio spart uns nur die Datenbank.
@@ -525,102 +525,79 @@ teiHeader hat in teipublisher.odd viele Modelle (breadcrumb, title, metadata-pan
 <!-- _backgroundColor: #1f6f78 -->
 <!-- _color: #fff -->
 
-# Pause
-
----
-
-<!-- _class: chapter -->
-<!-- _paginate: skip -->
-<!-- _header: '' -->
-<!-- _backgroundColor: #1f6f78 -->
-<!-- _color: #fff -->
-
 # Test-Durchlauf: eine Edition mit IIIF
 
 ---
 
-# IIIF in einer Minute
-
-+ International Image Interoperability Framework
-+ standardisierte Schnittstellen für Bilder und ihre Beschreibung (Manifeste)
-+ Bilder bleiben beim Archiv oder der Bibliothek
-+ jeder IIIF-Viewer kann sie anzeigen, zoomen, vergleichen
-+ für Editionen: Text und Faksimile Seite für Seite verbinden
-
----
-
-# Wie TEI auf Faksimiles verweist
+# Wie das TEI auf Faksimiles verweist
 
 ```xml
-<pb facs="0486-008-SL-008-01r.tif" n="1"/>
-  <opener>
-    <dateline>…</dateline>
-    <salute>…</salute>
-  </opener>
-  <p>…</p>
-<pb facs="0486-009-SL-008-01v.tif" n="2"/>
+<pb n="1" facs="#s1"/>
+…
+<facsimile>
+  <surface xml:id="s1">
+    <graphic url="K_1231_1r_crop_rs.jpg"/>
+  </surface>
+</facsimile>
 ```
 
-+ jeder Seitenumbruch (`pb`) nennt sein Bild in `@facs`
-+ TEI Publisher baut daraus die Verknüpfung zum Bildserver
-+ Beispiel: Laks-Briefwechsel (LabEdyt), weil dort Faksimiles per IIIF bereitstehen
++ jeder Seitenumbruch (`pb`) zeigt mit `@facs` auf eine `surface`
++ dort steht der Name des Bildes
++ TEI Publisher setzt daraus und aus der Adresse des Bildservers die IIIF-Adresse zusammen
 
 <!--
-Laks-Brief Nr. 8. Die Dateinamen werden zusammen mit der base_uri des Bildservers zur IIIF-Adresse.
+Escher-Brief K_1231. Aus base_uri + graphic/@url wird die Bildadresse beim Bildserver von sources-online.org.
 -->
 
 ---
 
-# Schritt 1 und 2: Edition anlegen, Daten einbinden
+# Schritt 1: Anwendung anlegen
 
-1. In Jinks eine neue Edition anlegen
-    + Kürzel ohne Leerzeichen und Sonderzeichen
-    + Blueprint wählen, *Apply*
-2. Das vorinstallierte Laks-Datenpaket einbinden
-
-```json
-"defaults": {
-  "data": "/db/apps/laks-data/data",
-  "data-default": "letters"
-}
-```
++ in Jinks eine neue Anwendung anlegen
++ Kürzel: `workshop`
++ ein (leeres) ODD hinzufügen: `custom.odd`
++ als Profil nur __IIIF__ auswählen
++ *Apply*
 
 ---
 
-# Schritt 3: schöne Adressen
+# Schritt 2: Daten hochladen
 
-Dokumente werden zunächst über den Dateinamen adressiert:
-`letters/laks-correspondence-008.xml`
++ in OPM Studio das Projekt als ZIP speichern und entpacken
++ in Jinks den Reiter __Files__ öffnen
++ die Sammlungen `data/letters` und `data/registers` anlegen
++ die Briefe nach `data/letters`, die Register nach `data/registers` hochladen
++ ODD nach `resources/odd`
+
+---
+
+# Schritt 3: ersetztes ODD neu kompilieren
+
++ in Jinks unter _Actions_: `Fix ODDs`
+
+---
+
+# Schritt 4: konfigurieren
 
 ```json
 "defaults": {
-  "data": "/db/apps/laks-data/data",
-  "data-default": "letters",
-  "address-by-id": true
+  "view": "single"
 },
-"urls": {
-  "ignore": "view, odd"
-}
-```
-
----
-
-# Schritt 4: IIIF einschalten
-
-+ in Jinks das Feature __IIIF__ auswählen, *Apply*
-+ dann konfigurieren:
-
-```json
 "features": {
   "iiif": {
     "enabled": true,
-    "viewer": "pb-tify",
-    "base_uri": "https://laks.dhlab.uj.edu.pl/images/iiif/3"
+    "type": "iiif",
+    "viewer": "pb-facsimile",
+    "base_uri": "https://media.sources-online.org/iiif/2/escher!"
   }
 }
 ```
 
-+ Brief 8 öffnen: Text und Faksimile nebeneinander
++ einen Brief öffnen: Text und Faksimile nebeneinander
+
+<!--
+view "single": der Brief wird als Ganzes angezeigt, nicht seitenweise. Die vorhandenen Einträge in "defaults" bleiben stehen, nur "view" ändern.
+-->
 
 ---
 
@@ -647,11 +624,41 @@ Dokumente werden zunächst über den Dateinamen adressiert:
 <!-- _backgroundColor: #1f6f78 -->
 <!-- _color: #fff -->
 
+# Workflow-Unterstützung
 </div>
 </div>
 
 <!--
 Bewusst als Diskussionsgrundlage: Die Aufteilung muss die GU selbst festlegen.
+-->
+
+---
+
+# Annotieren im Browser
+
+![bg contain right:55%](images/annotation-editor.png)
+
++ Entitäten, textkritische Anmerkungen, analytische Auszeichnung direkt im gelesenen Text markieren
++ Verknüpfung mit Normdaten
+
+<!--
+Demo: https://tei-publisher.org/exist/apps/tp-workbench/browse.html → "Annotate". Gut geeignet, um vorhandene Transkriptionen nachträglich anzureichern.
+-->
+
+---
+
+# JinnTap: TEI bearbeiten wie in einem Textprogramm
+
+![bg contain right:33%](images/jinntap.png)
+
++ Texte direkt im Browser schreiben und auszeichnen
++ Werkzeugleiste statt spitzer Klammern: Absätze, Hervorhebungen, Anmerkungen, Personen, Orte
++ Attribute im Formular unten bearbeiten
++ das Dokument bleibt TEI, kein Umweg über Word
++ für neue Transkriptionen und Korrekturen
+
+<!--
+Demo: https://tei-publisher.org/exist/apps/tp-workbench/browse.html → "Edit in JinnTap". Annotationseditor = vorhandenen Text anreichern; JinnTap = Text selbst bearbeiten.
 -->
 
 ---
