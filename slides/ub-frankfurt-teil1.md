@@ -135,6 +135,7 @@ table {
 Workshop UB Frankfurt · Teil 1
 
 Wolfgang Meier
+Duncan Patterson
 
 </div>
 <img class="opening__logo" src="images/tei-publisher-logo-color.svg" alt="TEI Publisher">
@@ -583,8 +584,8 @@ Demo: https://tei-publisher.org/exist/apps/tp-workbench/browse.html → "Edit in
 
 # Weiterlesen und mitmachen
 
-+ TEI Publisher: [teipublisher.org](https://teipublisher.org)
-+ Dokumentation: [teipublisher.com/…/documentation.xml](https://teipublisher.com/exist/apps/tei-publisher/doc/documentation.xml)
++ TEI Publisher: [tei-publisher.org](https://teipublisher.org)
++ Dokumentation: [tei-publisher.org/…/documentation.xml](https://tei-publisher.org/exist/apps/tei-publisher/doc/documentation.xml)
 + Open Processing Model: [opm.e-editiones.org](https://opm.e-editiones.org)
 + Community: [e-editiones.org](https://e-editiones.org/), Slack
 + Workshop-Materialien: [github.com/eeditiones/workshop](https://github.com/eeditiones/workshop)
