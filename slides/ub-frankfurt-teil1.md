@@ -360,7 +360,7 @@ __Dieselben ODDs funktionieren in beiden.__
 + Änderungen sofort sichtbar
 + Ausgabeformat umschaltbar
 
-__Adresse:__ `https://eeditiones.github.io/opm-studio/`
+__Adresse:__ `https://studio.e-editiones.org`
 
 ---
 
