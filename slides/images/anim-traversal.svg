@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 1200 520" font-family="'Helvetica Neue', Arial, sans-serif">
+  <style>
+    .hdr { font-size: 22px; font-weight: 600; fill: #1f5f66; }
+    .box { fill: #fff; stroke: #b9c7c9; stroke-width: 1.5; }
+    .code { font-family: Menlo, Consolas, monospace; font-size: 17px; fill: #333; white-space: pre; }
+    .rule { font-size: 18px; fill: #333; }
+    .cap { font-size: 19px; fill: #1f5f66; }
+    .hl { fill: #e2f0f1; stroke: #1f6f78; stroke-width: 2.5; opacity: 0; }
+    .ok { fill: #d8efd9; stroke: #3c8a46; stroke-width: 2; }
+    .fail { fill: #f6dcd8; stroke: #b04a3a; stroke-width: 2; }
+    .step { opacity: 0; }
+    .link { fill: none; stroke: #1f6f78; stroke-width: 2.5; stroke-dasharray: 6 5; }
+    .s1 { animation: step 15s infinite; }
+    .s2 { animation: step 15s 3s infinite; }
+    .s3 { animation: step 15s 6s infinite; }
+    .s4 { animation: step 15s 9s infinite; }
+    .s5 { animation: step 15s 12s infinite; }
+    .s4a { animation: first 15s 9s infinite; }
+    .s4b { animation: second 15s 9s infinite; }
+    @keyframes step { 0% {opacity:0} 1.5% {opacity:1} 18.5% {opacity:1} 20% {opacity:0} 100% {opacity:0} }
+    @keyframes first { 0% {opacity:0} 1.5% {opacity:1} 9% {opacity:1} 10% {opacity:0} 100% {opacity:0} }
+    @keyframes second { 0% {opacity:0} 10% {opacity:0} 11% {opacity:1} 18.5% {opacity:1} 20% {opacity:0} 100% {opacity:0} }
+  </style>
+
+  <text class="hdr" x="40" y="50">TEI-Fragment (vereinfacht, nach K_1231)</text>
+  <text class="hdr" x="640" y="50">ODD</text>
+
+  <!-- TEI fragment -->
+  <rect class="box" x="40" y="72" width="530" height="384" rx="10"/>
+  <rect class="hl s1" x="50" y="86" width="510" height="358" rx="6"/>
+  <rect class="hl s2" x="62" y="124" width="486" height="30" rx="6"/>
+  <rect class="hl s3" x="62" y="160" width="486" height="250" rx="6"/>
+  <rect class="hl s4" x="82" y="196" width="446" height="138" rx="6"/>
+  <rect class="hl s5" x="82" y="340" width="446" height="30" rx="6"/>
+
+  <text class="code" x="60" y="110">&lt;div type="letter"&gt;</text>
+  <text class="code" x="80" y="146">&lt;head&gt;Belvoir, 21. Aug. 1853&lt;/head&gt;</text>
+  <text class="code" x="80" y="182">&lt;p&gt;… gesetzt.</text>
+  <text class="code" x="100" y="218">&lt;choice&gt;</text>
+  <text class="code" x="120" y="254">&lt;abbr&gt;Hr.&lt;/abbr&gt;</text>
+  <text class="code" x="120" y="290">&lt;expan&gt;Herr&lt;/expan&gt;</text>
+  <text class="code" x="100" y="326">&lt;/choice&gt; Stadtrat</text>
+  <text class="code" x="100" y="362">&lt;persName&gt;Friedrich Ott&lt;/persName&gt; …</text>
+  <text class="code" x="80" y="398">&lt;/p&gt;</text>
+  <text class="code" x="60" y="434">&lt;/div&gt;</text>
+
+  <!-- ODD -->
+  <rect class="box" x="640" y="72" width="520" height="62" rx="10"/>
+  <rect class="hl s1" x="640" y="72" width="520" height="62" rx="10"/>
+  <text class="rule" x="660" y="110"><tspan font-weight="600">div</tspan>   wenn @type='letter' → section</text>
+
+  <rect class="box" x="640" y="146" width="520" height="50" rx="10"/>
+  <rect class="hl s2" x="640" y="146" width="520" height="50" rx="10"/>
+  <text class="rule" x="660" y="178"><tspan font-weight="600">head</tspan>   → heading</text>
+
+  <rect class="box" x="640" y="208" width="520" height="50" rx="10"/>
+  <rect class="hl s3" x="640" y="208" width="520" height="50" rx="10"/>
+  <text class="rule" x="660" y="240"><tspan font-weight="600">p</tspan>   → paragraph</text>
+
+  <rect class="box" x="640" y="270" width="520" height="116" rx="10"/>
+  <rect class="hl s4" x="640" y="270" width="520" height="116" rx="10"/>
+  <rect class="fail s4a" x="650" y="304" width="500" height="34" rx="6" opacity="0"/>
+  <rect class="ok s4b" x="650" y="342" width="500" height="34" rx="6" opacity="0"/>
+  <text class="rule" x="660" y="296"><tspan font-weight="600">choice</tspan></text>
+  <text class="rule" x="672" y="328">1. wenn sic and corr → alternate</text>
+  <text class="rule" x="672" y="366">2. wenn abbr and expan → alternate</text>
+  <text class="rule step s4a" x="1120" y="328" fill="#b04a3a" font-weight="600">✗</text>
+  <text class="rule step s4b" x="1120" y="366" fill="#3c8a46" font-weight="600">✓</text>
+
+  <rect class="box" x="640" y="398" width="520" height="50" rx="10"/>
+  <rect class="hl s5" x="640" y="398" width="520" height="50" rx="10"/>
+  <text class="rule" x="660" y="430"><tspan font-weight="600">persName</tspan>   → inline</text>
+
+  <!-- connectors -->
+  <path class="link step s1" d="M560 104 C600 104 600 103 638 103"/>
+  <path class="link step s2" d="M548 139 C595 139 595 171 638 171"/>
+  <path class="link step s3" d="M548 175 C595 175 595 233 638 233"/>
+  <path class="link step s4" d="M528 212 C590 212 590 300 638 300"/>
+  <path class="link step s5" d="M528 355 C590 355 590 423 638 423"/>
+
+  <!-- captions -->
+  <text class="cap step s1" x="40" y="520">1. div: Regel gefunden, Bedingung erfüllt → als Abschnitt ausgeben, dann die Kinder besuchen</text>
+  <text class="cap step s2" x="40" y="520">2. head: einziges Modell ohne Bedingung → Überschrift</text>
+  <text class="cap step s3" x="40" y="520">3. p: → Absatz; weiter mit den Kindern von p</text>
+  <text class="cap step s4a" x="40" y="520" opacity="0">4. choice: erstes Modell prüfen – sic und corr fehlen, passt nicht</text>
+  <text class="cap step s4b" x="40" y="520" opacity="0">4. choice: zweites Modell passt → das erste passende Modell gewinnt</text>
+  <text class="cap step s5" x="40" y="520">5. persName: → inline; danach geht es mit dem nächsten Element weiter …</text>
+</svg>

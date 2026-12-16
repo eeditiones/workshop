@@ -287,12 +287,12 @@ Animation: Für jedes Element wird die passende Regel gesucht. Bei ref gibt es z
 
 # Den TEI-Baum durchlaufen
 
-+ vom Wurzelelement nach unten
-+ gibt es eine `elementSpec`?
-+ Bedingungen prüfen
-+ __erstes passendes Modell__ anwenden
+<img class="anim" style="width: auto; height: 420px;" src="images/anim-traversal.svg" alt="Das Processing Model geht das TEI-Fragment Element für Element durch und wendet jeweils das erste passende Modell an">
 
-![bg contain right:50%](images/transforming.png)
+<!--
+Ablauf: vom Wurzelelement nach unten; gibt es eine elementSpec? Bedingungen der Reihe nach prüfen; das erste passende Modell anwenden, dann die Kinder besuchen. Bei choice sieht man, wie das erste Modell nicht passt und das zweite greift (Vorgriff auf die Abkürzungs-Aufgabe im Hands-on).
+-->
+
 
 ---
 
@@ -312,6 +312,74 @@ Animation: Für jedes Element wird die passende Regel gesucht. Bei ref gibt es z
 + passend: ohne Prädikat oder mit Prädikat, das wahr ist
 + `@predicate` ist ein XPath-Ausdruck
 + einfach und vorhersagbar
+
+---
+
+<!-- _class: chapter -->
+<!-- _paginate: skip -->
+<!-- _header: '' -->
+<!-- _backgroundColor: #1f6f78 -->
+<!-- _color: #fff -->
+
+# Erste Schritte mit dem TEI Processing Model
+
+---
+
+# Zwei Implementierungen
+
+<div class="cols">
+<div>
+
+### tei-publisher-lib
+
++ übersetzt ODD in XQuery
++ datenbankbasiert
++ komplexe, dynamische Abfragen
+
+</div>
+<div>
+
+### Open Processing Model (OPM)
+
++ übersetzt ODD in Python
++ Kommandozeile, schnell, keine Datenbank
++ statische Ausgabe
+
+</div>
+</div>
+
+__Dieselben ODDs funktionieren in beiden.__
+
+---
+
+# OPM Studio: lokale Übungsumgebung
+
++ läuft komplett im Browser, keine Installation
++ Dateien bleiben lokal
++ Änderungen sofort sichtbar
++ Ausgabeformat umschaltbar
+
+__Adresse:__ `https://eeditiones.github.io/opm-studio/`
+
+---
+
+# Hands-on 1: Briefedition Alfred Escher
+
++ fünf Briefe aus der [Briefedition Alfred Escher](https://www.briefedition.alfred-escher.ch), mit Personen- und Ortsregister
++ Faksimiles kommen per IIIF vom Bildserver
++ das Projekt ist fertig eingerichtet, nur das ODD ist noch „nackt“
+
+__Unsere Briefe:__
+
++ `K_5297`: August von Gonzenbach an Escher, Florenz, 2. Mai 1870
++ `K_1231`: Escher an Andreas Rudolf von Planta, 21. August 1853
+
+---
+
+# Projekt importieren
+
+1. `workshop.zip` herunterladen: [https://github.com/eeditiones/workshop/blob/master/workshop.zip](https://github.com/eeditiones/workshop/blob/master/workshop.zip)
+2. in OPM Studio: `Import .zip file`
 
 ---
 
@@ -335,7 +403,7 @@ Animation: Für jedes Element wird die passende Regel gesucht. Bei ref gibt es z
 <div>
 
 + `outputRendition` für __editorische__ Auszeichnung: fett, kursiv, Klammern für Ergänzungen
-+ allgemeine Typografie gehört ins Theme, nicht in die ODD
++ allgemeine Typografie gehört ins Theme, nicht ins ODD
 
 </div>
 <div>
@@ -349,75 +417,6 @@ Animation: Für jedes Element wird die passende Regel gesucht. Bei ref gibt es z
 
 </div>
 </div>
-
----
-
-<!-- _class: chapter -->
-<!-- _paginate: skip -->
-<!-- _header: '' -->
-<!-- _backgroundColor: #1f6f78 -->
-<!-- _color: #fff -->
-
-# Erste Schritte mit dem TEI Processing Model
-
----
-
-# Zwei Implementierungen, eine ODD
-
-<div class="cols">
-<div>
-
-### tei-publisher-lib
-
-+ übersetzt die ODD in XQuery
-+ läuft in eXist-db
-+ Grundlage aller TEI-Publisher-Editionen
-
-</div>
-<div>
-
-### Open Processing Model (OPM)
-
-+ übersetzt die ODD in Python
-+ Kommandozeile, schnell, keine Datenbank
-+ Web, Druck (Typst), EPUB, DOCX, Markdown
-
-</div>
-</div>
-
-__Dieselben ODDs funktionieren in beiden.__
-
----
-
-# OPM Studio: unsere Übungsumgebung
-
-+ läuft komplett im Browser, keine Installation
-+ links die ODD, rechts die Vorschau
-+ Änderungen sofort sichtbar
-+ Ausgabeformat umschaltbar
-
-__Adresse:__ `https://eeditiones.github.io/opm-studio/`
-
-<!--
-Alles, was ihr hier lernt, gilt eins zu eins für TEI Publisher. OPM Studio spart uns nur die Datenbank.
--->
-
----
-
-# Hands-on 1: Briefedition Alfred Escher
-
-+ fünf Briefe aus der [Briefedition Alfred Escher](https://www.briefedition.alfred-escher.ch), mit Personen- und Ortsregister
-+ Faksimiles kommen per IIIF vom Bildserver
-+ das Projekt ist fertig eingerichtet, nur die ODD ist noch „nackt“
-
-__Unsere Briefe:__
-
-+ `K_5297`: August von Gonzenbach an Escher, Florenz, 2. Mai 1870
-+ `K_1231`: Escher an Andreas Rudolf von Planta, 21. August 1853
-
-<!--
-Projekt in OPM Studio öffnen (TODO: wie wird das Projekt verteilt?). Zuerst ohne Änderungen rendern lassen und gemeinsam anschauen, was fehlt: hochgestellte Buchstaben, Ergänzungen, Abkürzungen.
--->
 
 ---
 
@@ -441,81 +440,6 @@ __3. Abkürzungen__ (K_1231): im Text soll die Abkürzung stehen (`Hr.`), die Au
 
 __Bonus:__ Schlagwörter aus dem `teiHeader` unter dem Titel als Liste anzeigen (K_1231)
 
----
-
-# Hilfestellung: Hochstellen und Ergänzungen
-
-```xml
-<elementSpec ident="hi" mode="change">
-  <model predicate="@rend = 'sup'" behaviour="inline">
-    <outputRendition>vertical-align: super; line-height: 0;</outputRendition>
-  </model>
-  <model behaviour="inline" useSourceRendition="true"/>
-</elementSpec>
-
-<elementSpec ident="add" mode="change">
-  <model behaviour="inline">
-    <outputRendition scope="before">content: "⌜";</outputRendition>
-    <outputRendition scope="after">content: "⌝";</outputRendition>
-  </model>
-</elementSpec>
-```
-
-<!--
-Erst nach 10–15 Minuten zeigen. scope="before|after" erzeugt CSS-Pseudo-Elemente ::before/::after. Die Zeichen sind U+231C und U+231D. line-height: 0 verhindert, dass die Zeile mit dem hochgestellten Buchstaben höher wird.
--->
-
----
-
-# Hilfestellung: Abkürzungen
-
-```xml
-<elementSpec ident="choice" mode="change">
-  <model predicate="sic and corr" behaviour="alternate">
-    <param name="default" value="corr[1]"/>
-    <param name="alternate" value="sic[1]"/>
-  </model>
-  <model predicate="abbr and expan" behaviour="alternate">
-    <param name="default" value="abbr[1]"/>
-    <param name="alternate" value="expan[1]"/>
-  </model>
-</elementSpec>
-```
-
-+ `alternate`: `default` steht im Text, `alternate` im Popup
-+ Achtung: `mode="change"` ersetzt __alle__ Modelle, also die anderen mitnehmen
-
-<!--
-In teipublisher.odd steht die Reihenfolge umgekehrt: Auflösung im Text, Abkürzung im Popup. Für Schnelle: ref[@type='sum'] (Verweis auf die Zusammenfassung) als Pfeil ↗ darstellen: <model predicate="@type='sum'" behaviour="inline"><param name="content" value="'&#x2197;'"/></model> als erstes Modell in ref.
--->
-
----
-
-# Hilfestellung: Schlagwörter
-
-```xml
-<elementSpec ident="teiHeader" mode="change">
-  <model behaviour="block">
-    <param name="content"
-      value="(fileDesc/titleStmt/title, profileDesc/textClass/keywords)"/>
-  </model>
-</elementSpec>
-<elementSpec ident="keywords" mode="change">
-  <model behaviour="list"/>
-</elementSpec>
-<elementSpec ident="term" mode="change">
-  <model behaviour="listItem"/>
-</elementSpec>
-```
-
-```css
-.tei-keywords li { display: inline; }
-.tei-keywords > li + li::before { content: ", "; }
-```
-
-<!--
-teiHeader hat in teipublisher.odd viele Modelle (breadcrumb, title, metadata-panel …): nur das letzte, allgemeine Modell ändern, die anderen stehen lassen. Das CSS gehört in odd/custom.css. Ohne font-size-Trick bleibt vor dem Komma ein Leerzeichen; Lösung: .tei-keywords { font-size: 0 } und .tei-keywords li { font-size: 1rem }.
--->
 
 ---
 
@@ -525,7 +449,7 @@ teiHeader hat in teipublisher.odd viele Modelle (breadcrumb, title, metadata-pan
 <!-- _backgroundColor: #1f6f78 -->
 <!-- _color: #fff -->
 
-# Test-Durchlauf: eine Edition mit IIIF
+# ODD auf TEI Publisher übertragen
 
 ---
 
@@ -625,12 +549,6 @@ view "single": der Brief wird als Ganzes angezeigt, nicht seitenweise. Die vorha
 <!-- _color: #fff -->
 
 # Workflow-Unterstützung
-</div>
-</div>
-
-<!--
-Bewusst als Diskussionsgrundlage: Die Aufteilung muss die GU selbst festlegen.
--->
 
 ---
 
