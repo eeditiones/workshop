@@ -2,14 +2,14 @@
   <style>
     .lbl { font-size: 22px; fill: #fff; font-weight: 600; text-anchor: middle; }
     .sub { font-size: 16px; fill: #fff; text-anchor: middle; }
-    .step { opacity: 0; transform-box: fill-box; }
-    .s1 { animation: s1 12s infinite; }
-    .s2 { animation: s2 12s infinite; }
-    .s3 { animation: s3 12s infinite; }
-    .s4 { animation: s4 12s infinite; }
-    .s5 { animation: s5 12s infinite; }
-    .s6 { animation: s6 12s infinite; }
-    .s7 { animation: s7 12s infinite; }
+    .step { transform-box: fill-box; }
+    .s1 { animation: s1 12s -10s infinite; }
+    .s2 { animation: s2 12s -10s infinite; }
+    .s3 { animation: s3 12s -10s infinite; }
+    .s4 { animation: s4 12s -10s infinite; }
+    .s5 { animation: s5 12s -10s infinite; }
+    .s6 { animation: s6 12s -10s infinite; }
+    .s7 { animation: s7 12s -10s infinite; }
     @keyframes s1 { 0% {opacity:0; transform:translateY(-40px)} 6% {opacity:1; transform:none} 90% {opacity:1} 97%,100% {opacity:0} }
     @keyframes s2 { 0%,12% {opacity:0; transform:translateY(-40px)} 18% {opacity:1; transform:none} 90% {opacity:1} 97%,100% {opacity:0} }
     @keyframes s3 { 0%,20% {opacity:0; transform:translateY(-40px)} 26% {opacity:1; transform:none} 90% {opacity:1} 97%,100% {opacity:0} }

@@ -4,13 +4,13 @@
     .sub { font-size: 16px; text-anchor: middle; }
     .wire { fill: none; stroke: #9fb3b5; stroke-width: 3; }
     .pulse { fill: #c26a3d; opacity: 0; }
-    .pa { animation: pa 8s infinite; }
-    .pb { animation: pb 8s infinite; }
+    .pa { animation: pa 8s -6.4s infinite; }
+    .pb { animation: pb 8s -6.4s infinite; }
     @keyframes pa { 0%,10% {opacity:0; transform:translateY(0)} 14% {opacity:1} 34% {opacity:1; transform:translateY(105px)} 38%,100% {opacity:0; transform:translateY(105px)} }
     @keyframes pb { 0%,42% {opacity:0; transform:translate(0,0)} 46% {opacity:1} 66% {opacity:1; transform:translate(var(--dx),110px)} 70%,100% {opacity:0; transform:translate(var(--dx),110px)} }
-    .app { animation: flash 8s infinite; }
+    .app { animation: flash 8s -6.4s infinite; }
     @keyframes flash { 0%,66% {fill:#fff} 70% {fill:#f6e0d3} 84% {fill:#f6e0d3} 90%,100% {fill:#fff} }
-    .tag { opacity: 0; animation: tag 8s infinite; }
+    .tag { animation: tag 8s -6.4s infinite; }
     @keyframes tag { 0%,68% {opacity:0} 72%,90% {opacity:1} 96%,100% {opacity:0} }
   </style>
 
